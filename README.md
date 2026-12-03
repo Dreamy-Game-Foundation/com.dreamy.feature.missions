@@ -1,5 +1,23 @@
 # Dreamy Missions
 
+<!-- DREAMY-QUICKSTART:START -->
+## Dùng nhanh
+
+Bản đồ API đọc từ source; xem signature tại file được dẫn trước khi gọi. Các thao tác dưới đây không thay thế hướng dẫn tích hợp hoặc bằng chứng runtime.
+
+- [`MissionInstaller.RegisterConfig`](Runtime/Installation/MissionInstaller.cs)
+- [`MissionInstaller.Install`](Runtime/Installation/MissionInstaller.cs)
+- [`MissionModel.GetState`](Runtime/Domain/MissionModel.cs)
+- [`MissionModel.Refresh`](Runtime/Domain/MissionModel.cs)
+- [`MissionModel.Reroll`](Runtime/Domain/MissionModel.cs)
+
+**Asmdef:** `Dreamy.Missions.RewardPresentation`, `Dreamy.Missions.Runtime`.
+
+**Dependency:** `com.dreamy.core` ≥ 1.1.2, `com.dreamy.feature` ≥ 0.2.0, `com.dreamy.dataconfig` ≥ 0.2.0, `com.dreamy.datasave` ≥ 0.2.0, `com.dreamy.feature.economy` ≥ 0.7.0, `com.unity.nuget.newtonsoft-json` ≥ 3.2.1, `com.cysharp.unitask` ≥ 2.5.10.
+
+Cài dependency trước khi import sample. Khởi tạo tại composition root, truyền dependency xuống consumer; owner giải phóng subscription/tác vụ/handle khi kết thúc. Đọc README đầy đủ để chọn integration/sample đúng owner.
+<!-- DREAMY-QUICKSTART:END -->
+
 ## Phiên bản 0.4.0
 
 Thêm batch progress API: xử lý nhiều event trên một detached candidate, tối đa một save và một StateChanged, kể cả rollover. Giữ IMissionService và các chữ ký single-event hiện có; save schema vẫn là v2.
